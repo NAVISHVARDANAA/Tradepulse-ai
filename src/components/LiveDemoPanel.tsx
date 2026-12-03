@@ -1,4 +1,5 @@
 import {
+  Activity,
   ArrowRight,
   BarChart3,
   BrainCircuit,
@@ -21,6 +22,14 @@ type LiveDemoPanelProps = {
 const demoStops = [
   {
     step: '01',
+    title: 'Check the evidence clock',
+    description: 'Verify value, source, timestamp, age and coverage before treating an observation as current enough for a decision.',
+    href: '#live-evidence-pulse',
+    label: 'Open live evidence pulse',
+    Icon: Activity,
+  },
+  {
+    step: '02',
     title: 'Explain the event',
     description: 'Turn one market-moving event into a source-labelled transmission hypothesis and affected-market watchlist.',
     href: '#market-impact-brief',
@@ -28,7 +37,7 @@ const demoStops = [
     Icon: BrainCircuit,
   },
   {
-    step: '02',
+    step: '03',
     title: 'Frame the market',
     description: 'Explore curated market and cross-border trade observations with source and timestamp context.',
     href: '#markets',
@@ -36,7 +45,7 @@ const demoStops = [
     Icon: LineChart,
   },
   {
-    step: '03',
+    step: '04',
     title: 'Interrogate the evidence',
     description: 'Slice governed market, forecast, equity and trade measures, then drill through to their lineage.',
     href: '#analytics-studio',
@@ -44,7 +53,7 @@ const demoStops = [
     Icon: BarChart3,
   },
   {
-    step: '04',
+    step: '05',
     title: 'Compare research',
     description: 'Filter a curated equity universe and inspect transparent scores, uncertainty, reasons and risk flags.',
     href: '#stock-research',
@@ -52,7 +61,7 @@ const demoStops = [
     Icon: BrainCircuit,
   },
   {
-    step: '05',
+    step: '06',
     title: 'Challenge the forecast',
     description: 'Review intervals, baseline lift and reliability evidence without turning a model output into advice.',
     href: '#forecasts',
@@ -74,8 +83,9 @@ export function LiveDemoPanel({
           <h2 id="live-demo-title">Show the product value in ten minutes.</h2>
           <p>
             Use a deterministic demonstration dataset to tell one clear story:
-            observe markets, investigate evidence, compare research and challenge
-            a forecast. Nothing in this mode is live market data or financial advice.
+            check freshness, explain an event, observe markets, investigate evidence,
+            compare research and challenge a forecast. Nothing in this mode is live
+            market data or financial advice.
           </p>
           <div className="live-demo-actions">
             <button className="primary-button" type="button" onClick={onStartDemo}>

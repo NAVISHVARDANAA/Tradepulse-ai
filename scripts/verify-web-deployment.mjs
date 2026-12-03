@@ -1116,6 +1116,36 @@ if (
   manifest.marketImpactBrief?.settlementEnabled !== false
 ) throw new Error('Deployed market impact-brief boundary is incomplete or unsafe.')
 if (
+  manifest.liveEvidencePulse?.workspaceEnabled !== true ||
+  manifest.liveEvidencePulse?.reviewWindowOptionCount !== 4 ||
+  manifest.liveEvidencePulse?.valueSourceTimestampVisible !== true ||
+  manifest.liveEvidencePulse?.freshnessClassificationEnabled !== true ||
+  manifest.liveEvidencePulse?.coverageSummaryEnabled !== true ||
+  manifest.liveEvidencePulse?.futureTimestampDetectionEnabled !== true ||
+  manifest.liveEvidencePulse?.missingEvidenceFailClosed !== true ||
+  manifest.liveEvidencePulse?.localRecalculationEnabled !== true ||
+  manifest.liveEvidencePulse?.localCopyEnabled !== true ||
+  manifest.liveEvidencePulse?.localDownloadEnabled !== true ||
+  manifest.liveEvidencePulse?.browserMemoryOnly !== true ||
+  manifest.liveEvidencePulse?.marketObservationReuseEnabled !== true ||
+  manifest.liveEvidencePulse?.providerRefreshEnabled !== false ||
+  manifest.liveEvidencePulse?.providerVerificationEnabled !== false ||
+  manifest.liveEvidencePulse?.automaticNewsIntakeEnabled !== false ||
+  manifest.liveEvidencePulse?.externalAnalyticsEnabled !== false ||
+  manifest.liveEvidencePulse?.externalMessagingEnabled !== false ||
+  manifest.liveEvidencePulse?.alertCreationEnabled !== false ||
+  manifest.liveEvidencePulse?.accountProvisioningEnabled !== false ||
+  manifest.liveEvidencePulse?.licensedRealtimeFeedEnabled !== false ||
+  manifest.liveEvidencePulse?.personalizedAdviceEnabled !== false ||
+  manifest.liveEvidencePulse?.checkoutEnabled !== false ||
+  manifest.liveEvidencePulse?.orderRoutingEnabled !== false ||
+  manifest.liveEvidencePulse?.paymentExecutionEnabled !== false ||
+  manifest.liveEvidencePulse?.moneyMovementEnabled !== false ||
+  manifest.liveEvidencePulse?.customerFundingEnabled !== false ||
+  manifest.liveEvidencePulse?.custodyEnabled !== false ||
+  manifest.liveEvidencePulse?.settlementEnabled !== false
+) throw new Error('Deployed live-evidence pulse boundary is incomplete or unsafe.')
+if (
   manifest.globalVenueInstrumentIntelligence?.workspaceEnabled !== true ||
   manifest.globalVenueInstrumentIntelligence?.venueCount !== 6 ||
   manifest.globalVenueInstrumentIntelligence?.listingCount !== 12 ||

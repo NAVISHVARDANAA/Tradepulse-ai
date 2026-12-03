@@ -98,5 +98,5 @@ download an unsigned aggregate launch kit. It cannot send messages, collect cont
 activate signup, install analytics, provision accounts, collect payment, connect a
 live provider, offer personalised financial advice or execute financial actions.
 
-The current web-release confirmations are `BUILD_PHASE_9F`, `DEPLOY_PHASE_9F`
-and `VERIFY_WEB_PHASE_9F`. Publishing the code does not run or approve any workflow.
+The current web-release confirmations are `BUILD_PHASE_9G`, `DEPLOY_PHASE_9G`
+and `VERIFY_WEB_PHASE_9G`. Publishing the code does not run or approve any workflow.

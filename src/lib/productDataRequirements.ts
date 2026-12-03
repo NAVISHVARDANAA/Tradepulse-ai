@@ -6,6 +6,7 @@ const routeDataRequirements: Partial<
   Record<ProductHref, readonly ProductDataDomain[]>
 > = {
   '#analytics-studio': ['markets', 'trade', 'forecasts', 'equity'],
+  '#live-evidence-pulse': ['markets'],
   '#market-impact-brief': ['markets'],
   '#agentic-ai': ['forecasts', 'equity'],
   '#markets': ['markets', 'trade'],

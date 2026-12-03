@@ -1,7 +1,7 @@
 # Product navigation and mobile UX
 
-Phase 9F preserves the six audience-oriented navigation groups introduced in
-Phase 9A and adds the pilot launch kit to the Business group:
+Phase 9G preserves the six audience-oriented navigation groups introduced in
+Phase 9A and adds the live evidence pulse to the Demo group:
 Demo, Research, Learn & practise, Business, Trust & account, and Readiness
 controls. Every previously available product destination remains reachable;
 the presentation change does not alter authorization, data access or execution
@@ -13,7 +13,7 @@ targets. The current section and group are derived from viewport position,
 exposed through `aria-current`, and updated immediately when a destination is
 selected. Escape closes any open navigation surface.
 
-`npm run check:navigation` enforces the six groups, all 58 unique destinations,
+`npm run check:navigation` enforces the six groups, all 60 unique destinations,
 their matching application section IDs, and the required accessible-menu state.
 CI and the protected production web-artifact workflow both run this contract.
 
@@ -21,5 +21,5 @@ CI and the protected production web-artifact workflow both run this contract.
 
 This phase has no database migration or Edge Function deployment. After merging
 to `main`, run **Actions → Build production web release**, select `main`, and
-enter `BUILD_PHASE_4U`. The artifact remains host-neutral and does not publish
+enter `BUILD_PHASE_9G`. The artifact remains host-neutral and does not publish
 the application to a hosting provider.

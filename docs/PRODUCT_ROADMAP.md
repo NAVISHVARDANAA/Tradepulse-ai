@@ -1702,6 +1702,36 @@ activate a licensed real-time feed. Production data display still requires
 commercial rights, entitlements, credentials, freshness monitoring, canary
 evidence, incident ownership and an explicit human release decision.
 
+### Phase 9G — live evidence pulse (implemented candidate)
+
+- A public `#live-evidence-pulse` workspace makes freshness blindness visible
+  before a user interprets a fast-moving event or market observation.
+- The active market route supplies the latest available value, source and
+  timestamp. Each observation is classified as recent, aging, stale, missing,
+  invalid or future-dated against a user-selected 15-minute, 60-minute,
+  four-hour or 24-hour review window.
+- Complete coverage requires a positive value, labelled source and valid
+  timestamp. Missing or unsafe evidence fails closed, while future timestamps
+  beyond the clock-skew tolerance are explicitly blocked.
+- Coverage, distinct sources and within-window counts make gaps visible at the
+  collection level. A recent timestamp is never presented as proof of licensed
+  real-time display rights.
+- Observation ages are recalculated locally. The plain-text evidence report can
+  be copied or downloaded locally, and the guided demo begins at this
+  evidence-quality checkpoint.
+- Phase 9G adds no migration, provider refresh, source verification, provider
+  activation, news intake, external analytics, messaging, alert, account
+  provisioning, personalised advice or financial action.
+
+**Phase 9G exit gate:** green type, build, browser, accessibility,
+live-evidence, market-impact, route-loading, live-demo, security, bundle and
+release contracts; successful `BUILD_PHASE_9G`; reviewed `DEPLOY_PHASE_9G`;
+and read-only `VERIFY_WEB_PHASE_9G` evidence. Publishing the candidate cannot
+deploy it, connect a provider or authorize a licensed real-time label.
+Production display still requires commercial rights, entitlements, production
+credentials, freshness monitoring, successful canary evidence, incident
+ownership and an explicit human release decision.
+
 ## Platform evolution
 
 - Public web dashboard first; responsive mobile experience throughout.

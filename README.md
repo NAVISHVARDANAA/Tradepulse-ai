@@ -7,7 +7,23 @@ compliance boundaries are designed in before execution features are enabled.
 
 ## Current product scope
 
-### Current release — Phase 9F event-to-market impact brief
+### Current release — Phase 9G live evidence pulse
+
+- A public `#live-evidence-pulse` workspace puts value, source, observation
+  time, age and coverage together before a user interprets a fast-moving
+  market event.
+- Four local review windows classify each available observation as recent,
+  aging, stale, missing, invalid or future-dated. Incomplete evidence fails
+  closed instead of being silently replaced.
+- The summary distinguishes an observation that is recent from a feed that is
+  contractually licensed for real-time display. Recency alone never promotes
+  reference or delayed data to a licensed real-time claim.
+- Recalculation, copy and download stay in the browser. The workspace cannot
+  refresh or verify a provider, ingest news, create an alert, send a message,
+  provision an account or perform a financial action.
+- The guided demo now starts with this evidence-quality checkpoint before the
+  event-to-market impact brief and the existing market, analytics, equity and
+  forecast workspaces.
 
 - A public `#market-impact-brief` workspace turns a market-moving event into a
   testable transmission path, affected-market watchlist, confirming signals,
@@ -69,8 +85,8 @@ compliance boundaries are designed in before execution features are enabled.
   private workspaces still require an account and all regulated actions remain
   disabled.
 - Phase 8Z's server-side real-time adapter remains a guarded implementation
-  candidate; Phase 9F solves the real-time reasoning workflow without activating
-  a licensed feed or customer real-time display.
+  candidate; Phase 9G makes freshness blindness visible without activating a
+  licensed feed or customer real-time display.
 
 - A server-only Twelve Data WebSocket candidate can accept up to 30 explicitly
   mapped price symbols in a bounded zero-customer canary.

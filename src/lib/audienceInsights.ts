@@ -147,9 +147,9 @@ export function parseAudienceFeedbackExport(input: unknown): AudienceEvidence {
   }
   const completedStops = Number(input.journey.completedStops)
   const totalStops = Number(input.journey.totalStops)
-  const supportedJourney = totalStops === 4 || totalStops === 5
+  const supportedJourney = totalStops === 4 || totalStops === 5 || totalStops === 6
   if (!Number.isInteger(completedStops) || completedStops < 0 || !supportedJourney || completedStops > totalStops) {
-    throw new Error('The guided-journey evidence is not a supported four- or five-stop record.')
+    throw new Error('The guided-journey evidence is not a supported four-, five- or six-stop record.')
   }
   const weeklyUse = feedback.weeklyUse === '' || feedback.weeklyUse === undefined
     ? 'not-answered'

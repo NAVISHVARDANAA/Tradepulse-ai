@@ -12,6 +12,7 @@ export const productNavigation: NavGroup[] = [
     label: 'Demo',
     items: [
       { label: 'Live demo', href: '#live-demo' },
+      { label: 'Live evidence pulse', href: '#live-evidence-pulse' },
       { label: 'Market impact brief', href: '#market-impact-brief' },
       { label: 'Audience debrief', href: '#demo-feedback' },
       { label: 'Audience insights', href: '#audience-insights' },

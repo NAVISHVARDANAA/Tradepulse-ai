@@ -41,7 +41,7 @@ assert(production.includes("'#pilot-activation'"), 'Production test omits pilot-
 const manifest = JSON.parse(manifestText)
 const packageJson = JSON.parse(packageText)
 const release = manifest.controlledPilotActivation
-assert(manifest.phase === '9F' && manifest.status === 'market_impact_brief_candidate',
+assert(manifest.phase === '9G' && manifest.status === 'live_evidence_pulse_candidate',
   'Manifest is not Phase 8Y')
 assert(packageJson.scripts?.['check:controlled-pilot-activation'], 'Package omits Phase 8Y check')
 assert(manifest.requiredChecks.includes('check:controlled-pilot-activation'), 'Manifest omits Phase 8Y check')
@@ -65,8 +65,8 @@ assert(release?.maxPilotParticipants === 30 && release?.pilotDurationWeeks === 4
   'Pilot activation size or duration changed')
 
 for (const [workflow, token] of [[deployData, 'DEPLOY_DATA_PHASE_8Z'],
-  [verifyData, 'VERIFY_DATA_PHASE_8Z'], [buildWeb, 'BUILD_PHASE_9F'],
-  [deployWeb, 'DEPLOY_PHASE_9F'], [verifyWeb, 'VERIFY_WEB_PHASE_9F']]) {
+  [verifyData, 'VERIFY_DATA_PHASE_8Z'], [buildWeb, 'BUILD_PHASE_9G'],
+  [deployWeb, 'DEPLOY_PHASE_9G'], [verifyWeb, 'VERIFY_WEB_PHASE_9G']]) {
   assert(workflow.includes(token), `Workflow omits ${token}`)
 }
 for (const workflow of [ci, buildWeb, deployWeb, verifyWeb]) {
