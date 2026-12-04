@@ -22,6 +22,7 @@ import {
   DEMO_MODE_EVENT,
   isDemoModeEnabled,
   setDemoModeEnabled,
+  startDemoJourney,
 } from './lib/demoMode'
 import { recordLocalWorkspaceVisit } from './lib/trustLayer'
 import { supabase } from './lib/supabase/client'
@@ -541,9 +542,7 @@ function App() {
   })
 
   const startDemo = () => {
-    void import('./lib/demoFeedback').then(({ resetDemoJourney }) => {
-      resetDemoJourney()
-    })
+    startDemoJourney()
     setDemoModeEnabled(true)
     window.location.hash = '#live-evidence-pulse'
   }
