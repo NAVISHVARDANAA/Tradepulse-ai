@@ -26,7 +26,7 @@ financial information.
 
 1. Recruit 5–8 participants from one target segment at a time: active market
    learner, analyst, data/risk operator or prospective business buyer.
-2. Start at `#live-demo` and let the participant navigate the five stops with
+2. Start at `#live-demo` and let the participant navigate the six stops with
    minimal explanation.
 3. Complete the debrief immediately after the walkthrough.
 4. Export only reviewed, identity-free evidence into the approved research

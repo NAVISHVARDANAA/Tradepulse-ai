@@ -38,10 +38,11 @@ const largestAsset = assetFiles.reduce((largest, asset) => (
 ))
 
 const budgets = {
-  // Phase 9F keeps the audience debrief, insight, decision, launch-kit and
-  // event-to-market workspaces, their coordinators and CSS route-deferred. The
-  // 59th navigation destination adds only reviewed route metadata to the shell.
-  initialGzipBytes: 167 * 1024,
+  // Phase 9G keeps the audience debrief, insight, decision, launch-kit,
+  // event-to-market and live-evidence workspaces, their coordinators and CSS
+  // route-deferred. The 60th navigation destination adds only reviewed route
+  // metadata to the shell.
+  initialGzipBytes: 168 * 1024,
   // Phases 8L-8Y add route-deferred provider certification, contract-test,
   // candidate-evidence, review-governance, decision-control, recovery and
   // activation-readiness, rehearsal, launch-readiness and licensed-data
@@ -49,11 +50,12 @@ const budgets = {
   // activation workspaces. The shell and largest-chunk limits stay unchanged;
   // Phase 9B adds the debrief, Phase 9C adds local synthesis, Phase 9D adds a
   // local aggregate decision brief, Phase 9E adds the local launch kit and
-  // Phase 9F adds the route-deferred impact brief. The bounded total is
-  // recalibrated from the 436.1 KiB local production build with less than 4 KiB
-  // headroom; the 167 KiB initial-load and 90 KiB largest-asset limits remain
-  // unchanged.
-  totalJavaScriptGzipBytes: 440 * 1024,
+  // Phase 9F adds the route-deferred impact brief and Phase 9G adds the
+  // route-deferred live-evidence pulse. The bounded total is recalibrated after
+  // the 440.2 KiB production build with less than 3 KiB headroom; the
+  // initial-load allowance moves by 1 KiB for the reviewed route metadata and
+  // the 90 KiB largest-asset limit stays unchanged.
+  totalJavaScriptGzipBytes: 443 * 1024,
   largestAssetGzipBytes: 90 * 1024,
 }
 

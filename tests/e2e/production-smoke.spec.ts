@@ -4,6 +4,7 @@ const baseURL = new URL(process.env.WEB_PRODUCTION_URL ?? 'https://invalid.examp
 
 const publicWorkspaces = [
   ['#live-demo', 'A clear, safe TradePulse live demo'],
+  ['#live-evidence-pulse', 'Live evidence pulse'],
   ['#market-impact-brief', 'Event-to-market impact brief'],
   ['#demo-feedback', 'Live-demo audience debrief'],
   ['#audience-insights', 'Audience insight synthesis'],
@@ -104,11 +105,25 @@ test('live demo is explicit, useful and cannot be mistaken for live execution', 
   await expect(page.getByText('No orders, payments or real funds')).toBeVisible()
 
   await page.getByRole('button', { name: /Start guided demo/i }).click()
-  await expect(page).toHaveURL(/#market-impact-brief$/)
+  await expect(page).toHaveURL(/#live-evidence-pulse$/)
   await expect(page.getByLabel('Demo data is active')).toContainText('no live prices')
   await expect(page.getByText('TradePulse curated demo').first()).toBeVisible()
   await expect(page.getByRole('button', { name: /buy|sell|trade|pay|transfer|deposit/i })).toHaveCount(0)
 
+  expect(failures, failures.join('\n')).toEqual([])
+})
+
+test('Phase 9G live evidence pulse remains non-executing', async ({ page }) => {
+  const failures = observeRuntimeFailures(page)
+  await page.goto('/#live-evidence-pulse', { waitUntil: 'domcontentloaded' })
+  await dismissWelcome(page)
+
+  await expect(page.getByRole('heading', { name: 'Know whether the evidence is current enough before interpreting the market.' })).toBeVisible()
+  await expect(page.getByText('The real-time problem')).toBeVisible()
+  await expect(page.getByText('Recent does not mean licensed real-time').first()).toBeVisible()
+  await expect(page.getByText(/No source is refreshed, verified, licensed or promoted/)).toBeVisible()
+  await expect(page.locator('input[type="email"], input[type="tel"]')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /send|invite|sign up|approve|activate|trade|buy|sell|pay|transfer|deposit/i })).toHaveCount(0)
   expect(failures, failures.join('\n')).toEqual([])
 })
 
@@ -131,15 +146,15 @@ test('audience debrief records structured local evidence without identity or sub
   const failures = observeRuntimeFailures(page)
   await page.goto('/#live-demo', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: /Start guided demo/i }).click()
-  await expect(page.locator('.demo-mode-progress')).toHaveText('1/5 guided stops')
-  for (const [route, progress] of [['#markets', '2/5 guided stops'], ['#analytics-studio', '3/5 guided stops'], ['#stock-research', '4/5 guided stops'], ['#forecasts', '5/5 guided stops']] as const) {
+  await expect(page.locator('.demo-mode-progress')).toHaveText('1/6 guided stops')
+  for (const [route, progress] of [['#market-impact-brief', '2/6 guided stops'], ['#markets', '3/6 guided stops'], ['#analytics-studio', '4/6 guided stops'], ['#stock-research', '5/6 guided stops'], ['#forecasts', '6/6 guided stops']] as const) {
     await page.goto(`/${route}`, { waitUntil: 'domcontentloaded' })
     await expect(page.locator('.demo-mode-progress')).toHaveText(progress)
   }
   await page.goto('/#demo-feedback', { waitUntil: 'domcontentloaded' })
 
   await expect(page.getByRole('heading', { name: 'Turn a live demo into evidence.' })).toBeVisible()
-  await expect(page.getByLabel('5 of 5 demo stops completed')).toBeVisible()
+  await expect(page.getByLabel('6 of 6 demo stops completed')).toBeVisible()
   await page.getByLabel('Audience perspective').selectOption('analyst')
   await page.getByRole('group', { name: 'Clarity rating' }).getByLabel('5').check()
   await page.getByRole('group', { name: 'Trust rating' }).getByLabel('4').check()

@@ -260,16 +260,16 @@ Record the merge commit, GitHub workflow run ID and artifact name in the
 restricted release record. Never place secrets, customer data or raw operational
 evidence in a public issue or artifact.
 
-## Current Phase 9F hosting deployment procedure
+## Current Phase 9G hosting deployment procedure
 
-After the Phase 9F PR is merged and all `main` checks pass:
+After the Phase 9G PR is merged and all `main` checks pass:
 
 1. Deploy and verify migration 066 with `DEPLOY_DATA_PHASE_8Z` and `VERIFY_DATA_PHASE_8Z`.
 2. Open **Actions → Build production web release**.
-3. Select `main`, enter `BUILD_PHASE_9F` and run the workflow.
+3. Select `main`, enter `BUILD_PHASE_9G` and run the workflow.
 4. Confirm the workflow is green and record the `tradepulse-beta-rc2-<commit>` artifact.
 5. Follow `docs/CLOUDFLARE_PAGES_HOSTING.md` for the guarded deployment.
-6. Run **Verify web production** with `VERIFY_WEB_PHASE_9F` after deployment
+6. Run **Verify web production** with `VERIFY_WEB_PHASE_9G` after deployment
    or any customer-facing operational incident.
 7. Do not invite external testers until every manual prerequisite above is approved.
 
@@ -342,3 +342,11 @@ active market route's source-labelled observations, preserves missing data and
 separates hypotheses from causal claims. It cannot send a message, create an
 alert, provision an account, activate a licensed feed, provide personalised
 advice or create a financial action.
+
+Phase 9G adds no migration, provider refresh, provider verification, news
+intake or analytics tracker. It adds a local evidence-quality checkpoint that
+classifies the active market route's source-labelled observations by timestamp
+freshness and completeness, preserves missing data and detects future-dated
+evidence. It cannot connect or activate a provider, grant a licensed real-time
+label, send a message, create an alert, provision an account, provide
+personalised advice or create a financial action.

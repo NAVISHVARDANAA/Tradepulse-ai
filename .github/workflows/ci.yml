@@ -178,6 +178,9 @@ jobs:
       - name: Verify event-to-market impact brief
         run: npm run check:market-impact-brief
 
+      - name: Verify live evidence pulse
+        run: npm run check:live-evidence-pulse
+
       - name: Verify production experience contract
         run: npm run check:production-experience
 

@@ -66,7 +66,7 @@ assert(production.includes("'#observation-intake'"), 'Production test omits obse
 const manifest = JSON.parse(manifestText)
 const packageJson = JSON.parse(packageText)
 const release = manifest.globalObservationProvenance
-assert(manifest.phase === '9F' && manifest.status === 'market_impact_brief_candidate',
+assert(manifest.phase === '9G' && manifest.status === 'live_evidence_pulse_candidate',
   'Manifest is not Phase 8K')
 assert(packageJson.scripts?.['check:global-observation-provenance'], 'Package omits Phase 8K check')
 assert(manifest.requiredChecks.includes('check:global-observation-provenance'), 'Manifest omits Phase 8K check')
@@ -90,8 +90,8 @@ assert(release?.candidateObservationCount === 0 && release?.releasedObservationC
   && release?.releaseGateCount === 8, 'Observation or gate counts changed')
 
 for (const [workflow, token] of [[deployData, 'DEPLOY_DATA_PHASE_8Z'],
-  [verifyData, 'VERIFY_DATA_PHASE_8Z'], [buildWeb, 'BUILD_PHASE_9F'],
-  [deployWeb, 'DEPLOY_PHASE_9F'], [verifyWeb, 'VERIFY_WEB_PHASE_9F']]) {
+  [verifyData, 'VERIFY_DATA_PHASE_8Z'], [buildWeb, 'BUILD_PHASE_9G'],
+  [deployWeb, 'DEPLOY_PHASE_9G'], [verifyWeb, 'VERIFY_WEB_PHASE_9G']]) {
   assert(workflow.includes(token), `Workflow omits ${token}`)
 }
 for (const workflow of [ci, buildWeb, deployWeb, verifyWeb]) {

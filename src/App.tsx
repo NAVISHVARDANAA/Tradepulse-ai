@@ -201,6 +201,9 @@ const AudiencePilotLaunchKitPanel = lazy(() => import('./components/AudiencePilo
 const MarketImpactBriefPanel = lazy(() => import('./components/MarketImpactBriefPanel').then((module) => ({
   default: module.MarketImpactBriefPanel,
 })))
+const LiveEvidencePulsePanel = lazy(() => import('./components/LiveEvidencePulsePanel').then((module) => ({
+  default: module.LiveEvidencePulsePanel,
+})))
 
 function SectionLoader({ label }: { label: string }) {
   return (
@@ -541,7 +544,7 @@ function App() {
     void import('./lib/demoFeedback').then(({ resetDemoJourney }) => {
       resetDemoJourney()
       setDemoModeEnabled(true)
-      window.location.hash = '#market-impact-brief'
+      window.location.hash = '#live-evidence-pulse'
     })
   }
 
@@ -580,6 +583,19 @@ function App() {
           <Suspense fallback={null}>
             <DemoModeBanner onExit={exitDemo} />
           </Suspense>
+        ) : null}
+
+        {activeHref === '#live-evidence-pulse' ? (
+          <ProductErrorBoundary title="The live evidence pulse is temporarily unavailable">
+            <Suspense fallback={<SectionLoader label="Live evidence pulse" />}>
+              <LiveEvidencePulsePanel
+                marketAssets={marketAssets}
+                marketLoading={marketLoading}
+                marketError={marketError}
+                demoMode={demoMode}
+              />
+            </Suspense>
+          </ProductErrorBoundary>
         ) : null}
 
         {activeHref === '#market-impact-brief' ? (

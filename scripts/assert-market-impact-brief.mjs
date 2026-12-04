@@ -32,7 +32,7 @@ const manifest = JSON.parse(manifestText)
 const packageJson = JSON.parse(packageText)
 const controls = manifest.marketImpactBrief
 
-assert(manifest.phase === '9F' && manifest.status === 'market_impact_brief_candidate', 'Manifest is not the Phase 9F market-impact brief candidate')
+assert(manifest.phase === '9G' && manifest.status === 'live_evidence_pulse_candidate', 'Manifest is not the Phase 9F market-impact brief candidate')
 assert(packageJson.scripts?.['check:market-impact-brief'], 'Package omits the Phase 9F check')
 assert(manifest.requiredChecks.includes('check:market-impact-brief'), 'Manifest omits the Phase 9F check')
 
@@ -90,9 +90,9 @@ for (const [field, expected] of Object.entries({
 }
 
 for (const [name, workflow, token] of [
-  ['build', build, 'BUILD_PHASE_9F'],
-  ['deploy', deploy, 'DEPLOY_PHASE_9F'],
-  ['verify', verify, 'VERIFY_WEB_PHASE_9F'],
+  ['build', build, 'BUILD_PHASE_9G'],
+  ['deploy', deploy, 'DEPLOY_PHASE_9G'],
+  ['verify', verify, 'VERIFY_WEB_PHASE_9G'],
 ]) {
   assert(workflow.includes(token), `Phase 9F ${name} token is missing`)
   assert(workflow.includes('npm run check:market-impact-brief'), `Phase 9F ${name} gate is missing`)
