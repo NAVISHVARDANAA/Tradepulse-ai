@@ -101,6 +101,7 @@ jobs:
       - run: npm run check:audience-pilot-launch-kit
       - run: npm run check:market-impact-brief
       - run: npm run check:live-evidence-pulse
+      - run: npm run check:android-launch
       - run: npm run check:production-experience
       - run: npm run check:bundle
       - run: npm run check:release

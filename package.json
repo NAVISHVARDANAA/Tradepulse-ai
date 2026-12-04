@@ -9,6 +9,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:android-web": "VITE_NATIVE_APP=true npm run build",
+    "android:add": "npm run build:android-web && cap add android",
+    "android:sync": "npm run build:android-web && cap sync android",
+    "android:open": "cap open android",
+    "android:bundle": "npm run android:sync && cd android && ./gradlew bundleRelease",
+    "check:android-launch": "node scripts/assert-android-launch-readiness.mjs",
     "check:analytics": "node scripts/assert-analytics-studio.mjs",
     "check:beta-access": "node scripts/assert-controlled-beta-access.mjs",
     "check:beta-operations": "node scripts/assert-beta-operations.mjs",
@@ -71,6 +77,11 @@
     "typecheck:e2e": "tsc -p tsconfig.e2e.json"
   },
   "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.0",
     "@supabase/supabase-js": "^2.45.0",
     "lucide-react": "^0.383.0",
     "react": "^18.3.1",
@@ -79,6 +90,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
+    "@capacitor/cli": "^9.0.0",
     "@playwright/test": "^1.62.1",
     "@types/node": "^26.4.0",
     "@types/react": "^18.3.3",

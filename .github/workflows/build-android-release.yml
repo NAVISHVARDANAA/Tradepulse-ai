@@ -1,0 +1,121 @@
+name: Build signed Android release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type BUILD_ANDROID_PHASE_9H to create a signed Play bundle
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-production-bundle
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    env:
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.WEB_SUPABASE_ANON_KEY }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate guarded release confirmation and configuration
+        env:
+          RELEASE_CONFIRMATION: ${{ inputs.confirmation }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -eu
+          test "$RELEASE_CONFIRMATION" = "BUILD_ANDROID_PHASE_9H"
+          test -n "$SUPABASE_PROJECT_REF"
+          test -n "$VITE_SUPABASE_ANON_KEY"
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          test -n "$ANDROID_KEY_PASSWORD"
+          case "$VITE_SUPABASE_ANON_KEY" in *service_role*|*secret*) echo "A server credential cannot be bundled in Android."; exit 1;; esac
+          echo "VITE_SUPABASE_URL=https://${SUPABASE_PROJECT_REF}.supabase.co" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PATH=${RUNNER_TEMP}/tradepulse-upload.jks" >> "$GITHUB_ENV"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "${RUNNER_TEMP}/tradepulse-upload.jks"
+          test -s "${RUNNER_TEMP}/tradepulse-upload.jks"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android 17 build platform
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Verify Android launch and policy boundary
+        run: npm run check:android-launch
+
+      - name: Verify governed web application
+        run: |
+          npm run typecheck
+          npm run typecheck:e2e
+          npm run build
+          npm run check:live-evidence-pulse
+          npm run check:market-impact-brief
+          npm run check:production-experience
+          npm run check:bundle
+          npm run check:release
+          npm run check:security
+          npm run check:beta
+
+      - name: Synchronize reviewed web assets into Android
+        run: |
+          npm run build:android-web
+          npx --no-install cap sync android
+
+      - name: Build signed Android App Bundle
+        working-directory: android
+        run: ./gradlew --no-daemon clean bundleRelease
+
+      - name: Validate signed bundle
+        run: |
+          set -eu
+          test -s android/app/build/outputs/bundle/release/app-release.aab
+          keytool -list -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          jarsigner -verify -strict android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Upload immutable Play bundle candidate
+        uses: actions/upload-artifact@v6
+        with:
+          name: tradepulse-android-phase-9h-${{ github.sha }}
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Record bundle boundary
+        run: |
+          {
+            echo "### TradePulse Android Phase 9H"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Package: com.tradepulseai.app"
+            echo "- Track: artifact only; no Play upload performed"
+            echo "- Real-money trading, custody, payments and personalised advice: disabled"
+          } >> "$GITHUB_STEP_SUMMARY"

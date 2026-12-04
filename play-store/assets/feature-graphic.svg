@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#102a43"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.18" r="0.7">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#bg)"/>
+  <rect width="1024" height="500" fill="url(#glow)"/>
+  <g transform="translate(68 108)">
+    <rect width="284" height="284" rx="62" fill="#07111f" stroke="#1e3a5f" stroke-width="3"/>
+    <path d="M53 196l58-60 37 34 83-92" fill="none" stroke="#38bdf8" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="231" cy="78" r="17" fill="#34d399"/>
+  </g>
+  <g fill="#f8fafc" font-family="Arial, Helvetica, sans-serif">
+    <text x="400" y="210" font-size="76" font-weight="700">TradePulse AI</text>
+    <text x="403" y="270" font-size="30" fill="#bae6fd">Evidence before interpretation.</text>
+    <text x="403" y="324" font-size="22" fill="#cbd5e1">Global market research · Scenario analysis</text>
+    <text x="403" y="357" font-size="22" fill="#cbd5e1">Forecast governance · Paper investing</text>
+  </g>
+</svg>

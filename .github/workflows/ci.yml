@@ -42,6 +42,9 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Verify Android launch package and Play policy boundary
+        run: npm run check:android-launch
+
       - name: Verify governed Analytics Studio contract
         run: npm run check:analytics
 
