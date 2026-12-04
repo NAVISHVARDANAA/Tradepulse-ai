@@ -543,9 +543,9 @@ function App() {
   const startDemo = () => {
     void import('./lib/demoFeedback').then(({ resetDemoJourney }) => {
       resetDemoJourney()
-      setDemoModeEnabled(true)
-      window.location.hash = '#live-evidence-pulse'
     })
+    setDemoModeEnabled(true)
+    window.location.hash = '#live-evidence-pulse'
   }
 
   const exitDemo = () => {
