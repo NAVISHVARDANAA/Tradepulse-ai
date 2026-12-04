@@ -7,6 +7,23 @@ compliance boundaries are designed in before execution features are enabled.
 
 ## Current product scope
 
+### Distribution candidate — Phase 9H Android and Play launch foundation
+
+- A native Android shell packages the same reviewed production web artifact
+  under the fixed package ID `com.tradepulseai.app` instead of loading an
+  uncontrolled remote page.
+- The Android project targets API 37, disables cleartext traffic and backups,
+  requests only Internet access and accepts a bounded
+  `tradepulse://auth/callback` deep link for approved passwordless accounts.
+- A protected workflow can create a signed Android App Bundle after the owner
+  supplies a keystore through GitHub environment secrets. It never uploads to
+  Google Play automatically.
+- Public privacy and terms pages, guarded Finance-category listing copy and
+  working Play declarations are included. Play Console identity, support,
+  policy, testing and production decisions remain accountable owner actions.
+- Android distribution does not unlock public signup, real-money trading,
+  custody, payments, personalised advice or licensed real-time display.
+
 ### Current release — Phase 9G live evidence pulse
 
 - A public `#live-evidence-pulse` workspace puts value, source, observation

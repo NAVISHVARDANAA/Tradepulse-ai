@@ -138,6 +138,7 @@
     "check:audience-pilot-launch-kit",
     "check:market-impact-brief",
     "check:live-evidence-pulse",
+    "check:android-launch",
     "check:production-experience",
     "check:bundle",
     "check:release",
@@ -149,6 +150,18 @@
     "test:e2e:production",
     "production-dependency-audit"
   ],
+  "androidDistribution": {
+    "phase": "9H",
+    "packageId": "com.tradepulseai.app",
+    "bundledWebArtifact": true,
+    "minimumSdk": 26,
+    "targetSdk": 37,
+    "cleartextTrafficEnabled": false,
+    "sensitiveDevicePermissionsRequested": false,
+    "signedBundleWorkflowAvailable": true,
+    "automaticPlayUploadEnabled": false,
+    "productionReleaseApproved": false
+  },
   "manualPrerequisites": [
     "production-domain-and-rollback-validation",
     "exact-web-origin-and-auth-redirects",

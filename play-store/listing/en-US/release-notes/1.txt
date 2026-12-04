@@ -1,0 +1,1 @@
+Initial controlled release of TradePulse AI for Android. Includes public market-research demos, live-evidence freshness checks, event-to-market scenario analysis, privacy and terms pages, and guarded access to private paper-investing workspaces. Real-money trading, custody, payments and personalised advice remain unavailable.

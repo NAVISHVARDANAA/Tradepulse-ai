@@ -1732,6 +1732,34 @@ Production display still requires commercial rights, entitlements, production
 credentials, freshness monitoring, successful canary evidence, incident
 ownership and an explicit human release decision.
 
+### Phase 9H — Android and Play launch foundation (implemented candidate)
+
+- A Capacitor Android project packages the reviewed web artifact under
+  `com.tradepulseai.app`; Android never loads a mutable remote application as
+  its primary code surface.
+- API 37 targeting, no cleartext traffic, disabled application backups and an
+  Internet-only permission contract establish the first native security
+  boundary.
+- A bounded `tradepulse://auth/callback` deep link supports approved
+  passwordless-account testing after the exact redirect is allow-listed in
+  Supabase.
+- A protected GitHub workflow can create a signed AAB from environment-held
+  upload-key material. It produces an artifact only and cannot upload or roll
+  out a Play release.
+- Public privacy and terms pages, Finance-category listing copy, a data-safety
+  working declaration, financial-feature boundaries, reviewer access guidance
+  and closed-test evidence templates prepare the owner-controlled Play work.
+- No code creates a Play Console account, accepts platform agreements, supplies
+  a legal identity, invents a support contact, enrolls testers, answers policy
+  declarations or activates a production track.
+
+**Phase 9H exit gate:** green type, web build, browser, Android contract,
+security, bundle and release checks; a protected signed AAB build; owner review
+of privacy, data safety and financial-feature declarations; successful internal
+testing; and, when applicable, the required closed-test evidence and Google
+production-access approval. The Android package cannot enable live trading,
+custody, payments, personalised advice or a licensed real-time claim.
+
 ## Platform evolution
 
 - Public web dashboard first; responsive mobile experience throughout.

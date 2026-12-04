@@ -16,6 +16,17 @@ type AuthBootstrapResult = {
   error: string | null
 }
 
+type NativeWindow = Window & {
+  Capacitor?: {
+    isNativePlatform?: () => boolean
+  }
+}
+
+function isNativeApp() {
+  return import.meta.env.VITE_NATIVE_APP === 'true'
+    && Boolean((window as NativeWindow).Capacitor?.isNativePlatform?.())
+}
+
 let bootstrapPromise: Promise<AuthBootstrapResult> | null = null
 
 function hashParameters(url: URL) {
@@ -137,6 +148,10 @@ export function scrollToAuthReturnTarget() {
 }
 
 export function authRedirectUrl(target: 'account-security' | 'paper-investing') {
+  if (isNativeApp()) {
+    return `tradepulse://auth/callback?auth_return=${encodeURIComponent(target)}`
+  }
+
   const url = new URL(window.location.href)
   url.search = ''
   url.hash = ''

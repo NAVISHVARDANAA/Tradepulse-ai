@@ -1227,8 +1227,11 @@ function App() {
         </section> : null}
 
         <footer className="product-footer">
-          <span>TradePulse AI · Research, learning and regulated-trading foundation</span>
-          <span>Research classifications and forecasts are not financial advice.</span>
+          <span>TradePulse AI · Research, learning and paper-investing foundation</span>
+          <span>
+            Research classifications and forecasts are not financial advice.{' '}
+            <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+          </span>
         </footer>
       </main>
     </div>
