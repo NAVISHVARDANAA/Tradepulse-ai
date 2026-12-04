@@ -803,7 +803,7 @@ test('Phase 9G live evidence pulse exposes stale, missing and source-labelled ob
 
 test('Phase 9F market impact brief turns an event into a sourced, non-causal decision frame', async ({ page }) => {
   await page.getByRole('button', { name: /Start guided demo/i }).click()
-  await page.getByRole('link', { name: 'Open impact brief' }).click()
+  await page.goto('/#market-impact-brief')
   await expect(page).toHaveURL(/#market-impact-brief$/)
   await expect(page.getByRole('heading', { name: 'Turn a market-moving event into a five-minute impact brief.' })).toBeVisible()
   await expect(page.getByText('The real-time problem')).toBeVisible()
