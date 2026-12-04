@@ -58,7 +58,7 @@ const reviewedBrowserStorage = new Map([
   ['src/components/AnalyticsStudioPanel.tsx', ['tradepulse-analytics-views-v1']],
   ['src/components/GuidedOnboarding.tsx', ['tradepulse-product-tour-v3']],
   ['src/lib/demoFeedback.ts', ['tradepulse-demo-journey-v1']],
-  ['src/lib/demoMode.ts', ['tradepulse-demo-mode-v1']],
+  ['src/lib/demoMode.ts', ['tradepulse-demo-mode-v1', 'tradepulse-demo-journey-v1']],
   ['src/lib/trustLayer.ts', ['tradepulse-trust-activity-v1', 'tradepulse-trust-mode-v1']],
 ])
 for (const { path, content } of applicationFiles) {
@@ -73,7 +73,10 @@ for (const { path, content } of applicationFiles) {
 
   const reviewedStorageKeys = reviewedBrowserStorage.get(repositoryPath)
   if (/(?:local|session)Storage/.test(content) && (
-    !reviewedStorageKeys || !reviewedStorageKeys.every((key) => content.includes(`'${key}'`))
+    !reviewedStorageKeys || !reviewedStorageKeys.every((key) => (
+      content.includes(`'${key}'`)
+      || (key === 'tradepulse-demo-journey-v1' && content.includes('DEMO_JOURNEY_KEY'))
+    ))
   )) {
     throw new Error(`Unreviewed browser storage use in ${repositoryPath}`)
   }
