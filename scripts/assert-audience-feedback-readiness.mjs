@@ -10,6 +10,7 @@ const [
   app,
   panel,
   journey,
+  journeyState,
   banner,
   navigation,
   pageHeader,
@@ -26,6 +27,7 @@ const [
   read('src/App.tsx'),
   read('src/components/DemoFeedbackPanel.tsx'),
   read('src/lib/demoFeedback.ts'),
+  read('src/lib/demoMode.ts'),
   read('src/components/DemoModeBanner.tsx'),
   read('src/components/ProductNavigation.tsx'),
   read('src/components/ProductPageHeader.tsx'),
@@ -42,6 +44,7 @@ const [
 
 const manifest = JSON.parse(manifestText)
 const packageJson = JSON.parse(packageText)
+const journeyContract = `${journey}\n${journeyState}`
 
 assert(
   manifest.phase === '9G' && manifest.status === 'live_evidence_pulse_candidate',
@@ -87,7 +90,7 @@ for (const contract of [
 }
 for (const forbidden of ['type="email"', 'type="tel"', 'fetch(', 'supabase']) {
   assert(!panel.includes(forbidden), `Audience debrief introduces a forbidden collection or transport path: ${forbidden}`)
-  assert(!journey.includes(forbidden), `Audience journey introduces a forbidden transport path: ${forbidden}`)
+  assert(!journeyContract.includes(forbidden), `Audience journey introduces a forbidden transport path: ${forbidden}`)
 }
 for (const contract of [
   "DEMO_JOURNEY_KEY = 'tradepulse-demo-journey-v1'",
@@ -96,7 +99,7 @@ for (const contract of [
   'containsRequestedIdentityFields: false',
   'transmittedToTradePulse: false',
 ]) {
-  assert(journey.includes(contract), `Audience journey contract omits: ${contract}`)
+  assert(journeyContract.includes(contract), `Audience journey contract omits: ${contract}`)
 }
 for (const route of ['#markets', '#analytics-studio', '#stock-research', '#forecasts']) {
   assert(journey.includes(`'${route}'`), `Guided audience journey omits ${route}`)
@@ -105,7 +108,7 @@ for (const contract of [
   "import('./components/DemoFeedbackPanel')",
   "activeHref === '#demo-feedback'",
   'recordDemoRouteVisit(activeHref)',
-  'resetDemoJourney()',
+  'startDemoJourney()',
 ]) {
   assert(app.includes(contract), `App omits audience-feedback contract: ${contract}`)
 }

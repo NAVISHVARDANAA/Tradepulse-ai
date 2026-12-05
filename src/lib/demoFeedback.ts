@@ -1,5 +1,10 @@
-export const DEMO_JOURNEY_EVENT = 'tradepulse-demo-journey-change'
-export const DEMO_JOURNEY_KEY = 'tradepulse-demo-journey-v1'
+import {
+  DEMO_JOURNEY_EVENT,
+  DEMO_JOURNEY_KEY,
+  startDemoJourney,
+} from './demoMode'
+
+export { DEMO_JOURNEY_EVENT, DEMO_JOURNEY_KEY } from './demoMode'
 
 export const DEMO_JOURNEY_ROUTES = [
   '#live-evidence-pulse',
@@ -84,10 +89,7 @@ export function getDemoJourneySnapshot(): DemoJourneySnapshot {
 }
 
 export function resetDemoJourney() {
-  return store({
-    ...emptySnapshot(),
-    startedAt: new Date().toISOString(),
-  })
+  return startDemoJourney()
 }
 
 export function recordDemoRouteVisit(route: string) {
